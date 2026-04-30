@@ -1,0 +1,4 @@
+root  ::= think answer
+think ::= "<think>\n" "GOAL: " line "FILES: " line "CHANGE: " line "EDGE: " line "</think>\n\n"
+line  ::= [^\n]+ "\n"
+answer ::= [\x09\x0A\x0D\x20-\x7E]+

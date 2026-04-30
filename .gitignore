@@ -1,0 +1,6 @@
+*.log
+*.tmp
+.env.ps1
+models.json.bak*
+node_modules/
+__pycache__/

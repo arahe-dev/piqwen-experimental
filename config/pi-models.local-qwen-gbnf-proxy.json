@@ -1,0 +1,30 @@
+{
+  "providers": [
+    {
+      "id": "local-qwen-gbnf",
+      "name": "Local Qwen GBNF Proxy",
+      "api": "openai-completions",
+      "baseUrl": "http://127.0.0.1:8081/v1",
+      "apiKey": "OPENAI_API_KEY",
+      "compat": {
+        "supportsDeveloperRole": false,
+        "supportsReasoningEffort": false,
+        "supportsUsageInStreaming": false,
+        "maxTokensField": "max_tokens"
+      },
+      "models": [
+        {
+          "id": "qwen3.6-35b-a3b-local-gbnf",
+          "name": "Local Qwen3.6 35B A3B GBNF Proxy",
+          "reasoning": false,
+          "contextWindow": 32768,
+          "maxTokens": 8192,
+          "cost": {
+            "input": 0,
+            "output": 0
+          }
+        }
+      ]
+    }
+  ]
+}
