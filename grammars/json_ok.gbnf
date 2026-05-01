@@ -1,0 +1,3 @@
+root ::= object
+object ::= "{" ws "\"ok\"" ws ":" ws "\"yes\"" ws "}"
+ws ::= [ \t\n\r]*

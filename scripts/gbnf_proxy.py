@@ -34,6 +34,7 @@ class GrammarProxy(BaseHTTPRequestHandler):
         except error.HTTPError as exc:
             content = exc.read()
             print(f"[gbnf-proxy] upstream rejected request: HTTP {exc.code}")
+            print(f"[gbnf-proxy] upstream error body snippet: {content[:500].decode('utf-8', errors='replace')}")
             self._send(exc.code, content, exc.headers.get("Content-Type", "application/json"))
         except Exception as exc:
             payload = json.dumps({"error": f"proxy upstream failure: {exc}"}).encode("utf-8")
@@ -56,6 +57,9 @@ class GrammarProxy(BaseHTTPRequestHandler):
             body = json.loads(raw.decode("utf-8"))
             if "grammar" not in body:
                 body["grammar"] = self.grammar_text
+                print("[gbnf-proxy] injected grammar into /v1/chat/completions request")
+            else:
+                print("[gbnf-proxy] request already had grammar; leaving it unchanged")
             # Pi streaming through a tiny stdlib proxy is not worth the failure surface.
             body["stream"] = False
             forwarded = json.dumps(body).encode("utf-8")
@@ -84,6 +88,7 @@ def main() -> int:
     print(f"[gbnf-proxy] listening on http://127.0.0.1:{args.listen_port}")
     print(f"[gbnf-proxy] upstream {args.upstream}")
     print(f"[gbnf-proxy] grammar {grammar_path}")
+    print("[gbnf-proxy] streaming is disabled/unsupported; requests are forced to stream=false")
     server.serve_forever()
     return 0
 
